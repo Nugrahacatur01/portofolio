@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nugraha Catur Septian Patra | Applied Mathematician & Performance Analyst</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            royal: '#1D4ED8',
+            emeraldAccent: '#059669',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Latar Belakang Putih Polos Transparan */
+    html, body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Kartu Putih/Transparan Minimalis dengan Hairline Border */
+    .clean-card {
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1px solid #E2E8F0;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .clean-card:hover {
+      border-color: #93C5FD;
+      background-color: #FFFFFF;
+      box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Custom Scrollbar Minimalis */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Print Styling untuk Cetak / Simpan PDF CV Summary */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      nav, .no-print, button {
+        display: none !important;
+      }
+      .clean-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+      }
+      h1, h2, h3, h4, p, span, li {
+        color: #0f172a !important;
+      }
+    }
+
+    /* Animasi Fade In Up saat Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: all 0.55s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Toast Notification untuk Salin Kontak / Pesan -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Monogram -->
+      <a href="#overview" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg border border-slate-300 bg-white flex items-center justify-center font-mono font-bold text-sm text-blue-700 group-hover:border-blue-700 transition-colors">
+          ∑N
+        </div>
+        <div class="hidden sm:block">
+          <span class="font-display font-bold text-slate-900 tracking-tight text-sm block leading-none">NUGRAHA C.S. PATRA</span>
+          <span class="font-mono text-[10px] text-blue-700 tracking-wider uppercase">Applied Math &amp; Analytics</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium text-slate-600">
+        <a href="#overview" class="px-3 py-2 rounded-lg hover:text-blue-700 hover:bg-slate-50 transition-colors">Ringkasan</a>
+        <a href="#competencies" class="px-3 py-2 rounded-lg hover:text-blue-700 hover:bg-slate-50 transition-colors">Keahlian</a>
+        <a href="#experience" class="px-3 py-2 rounded-lg hover:text-blue-700 hover:bg-slate-50 transition-colors">Pengalaman</a>
+        <a href="#projects" class="px-3 py-2 rounded-lg hover:text-blue-700 hover:bg-slate-50 transition-colors">Proyek &amp; Riset</a>
+        <a href="#education" class="px-3 py-2 rounded-lg hover:text-blue-700 hover:bg-slate-50 transition-colors">Pendidikan</a>
+        <a href="#contact" class="px-3 py-2 rounded-lg hover:text-blue-700 hover:bg-slate-50 transition-colors">Kontak</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="window.print()" title="Cetak atau Simpan sebagai PDF" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 transition-all">
+          <svg class="w-3.5 h-3.5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          <span>Cetak CV</span>
+        </button>
+        <a href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white transition-all">
+          <span>Hubungi Saya</span>
+        </a>
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1">
+      <a href="#overview" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700">Ringkasan</a>
+      <a href="#competencies" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700">Keahlian Teknis</a>
+      <a href="#experience" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700">Pengalaman Kerja</a>
+      <a href="#projects" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700">Proyek &amp; Publikasi</a>
+      <a href="#education" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700">Pendidikan</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-700">Kontak</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (PLAIN WHITE / TRANSPARENT) -->
+  <section id="overview" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-200 bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column: Identity & Executive Summary -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-300 text-xs font-mono text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span>S.Mat (IPK 3,43) • Kab. Bogor, Jawa Barat</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 leading-[1.12]">
+            NUGRAHA CATUR <br class="hidden sm:inline" />
+            <span class="text-blue-700">
+              SEPTIAN PATRA
+            </span>
+          </h1>
+
+          <p class="font-mono text-sm sm:text-base text-slate-700 font-medium leading-relaxed">
+            Applied Mathematician &nbsp;|&nbsp; Performance &amp; Business Intelligence Analyst &nbsp;|&nbsp; Property Valuation Specialist
+          </p>
+
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-3xl">
+            Lulusan Sarjana Matematika (IPK 3,43) dengan pengalaman lebih dari 1 tahun dalam pengolahan data kinerja operasional, evaluasi performa logistik/pemasok, serta analisis pasar dan penilaian aset. Terbiasa memantau dan mengevaluasi laporan berkala, mengembangkan sistem automasi pelaporan menggunakan <span class="text-slate-900 font-semibold">Microsoft Excel (Pivot Table, Macro), Google Spreadsheet, Python, SQL, dan Power BI</span>, serta menyajikan hasil analisis statistik sebagai dasar pengambilan keputusan strategis.
+          </p>
+
+          <!-- Quick Contact & Social Pills -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="copyText('nugrahacatur01@gmail.com', 'Alamat Email')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-xs sm:text-sm text-slate-800 transition-all cursor-pointer">
+              <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              <span>nugrahacatur01@gmail.com</span>
+            </button>
+
+            <a href="https://wa.me/6285767013926?text=Halo%20Nugraha%2C%20saya%20tertarik%20untuk%20berdiskusi%20lebih%20lanjut." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 hover:border-emerald-600 text-xs sm:text-sm text-slate-800 transition-all">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+              <span>WhatsApp</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/nugrahacatur" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 hover:border-blue-700 text-xs sm:text-sm text-slate-800 transition-all">
+              <svg class="w-4 h-4 text-blue-700" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a href="https://github.com/Nugrahacatur01" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 hover:border-slate-900 text-xs sm:text-sm text-slate-800 transition-all">
+              <svg class="w-4 h-4 text-slate-900" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Quantitative Decision Engine Card -->
+        <div class="lg:col-span-4">
+          <div class="clean-card rounded-2xl p-6">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-700"></span>
+                <span class="font-mono text-xs text-slate-600 uppercase tracking-wider font-semibold">Analytical Profile</span>
+              </div>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">VERIFIED CV</span>
+            </div>
+
+            <!-- Mathematical Formula Box -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-5 font-mono text-xs">
+              <div class="text-slate-500 mb-1">// Decision Optimization Model</div>
+              <div class="text-blue-700 font-semibold">
+                D* = argmax <span class="text-slate-800">∑</span> (w<sub>i</sub> · KPI<sub>i</sub>) - λ·Risk(OOS)
+              </div>
+              <div class="text-slate-500 mt-1 text-[11px]">w<sub>i</sub> derived via AHP • Fractional Logistic Fit</div>
+            </div>
+
+            <div class="space-y-3.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Fokus Utama</span>
+                <span class="font-semibold text-slate-900">KPI Automation &amp; BI</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Metodologi</span>
+                <span class="font-semibold text-blue-700">AHP, SWOT, 5 Why's, DCF</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Sertifikasi &amp; Studi</span>
+                <span class="font-semibold text-slate-900">BI Bootcamp &amp; MAPPI PDP I</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500">Kolaborasi Tim</span>
+                <span class="font-semibold text-emerald-700">8 Departemen Operasional</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Key Impact Metrics Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-12">
+        <!-- Metric 1 -->
+        <div class="clean-card rounded-2xl p-5 border-l-4 border-l-blue-700">
+          <div class="flex items-baseline justify-between">
+            <span class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 counter" data-target="90" data-suffix="%">90%</span>
+            <span class="font-mono text-[11px] text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded font-semibold">AUTOMATION</span>
+          </div>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium">Efisiensi Automasi Pelaporan KPI Lintas Departemen</p>
+        </div>
+
+        <!-- Metric 2 -->
+        <div class="clean-card rounded-2xl p-5 border-l-4 border-l-emerald-600">
+          <div class="flex items-baseline justify-between">
+            <span class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 counter" data-target="8" data-suffix=" Dept">8 Dept</span>
+            <span class="font-mono text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-semibold">AHP &amp; KPI</span>
+          </div>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium">Sistem Monitoring &amp; Pembobotan AHP KPI Operasional</p>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="clean-card rounded-2xl p-5 border-l-4 border-l-slate-800">
+          <div class="flex items-baseline justify-between">
+            <span class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 counter" data-target="3" data-suffix=" Publikasi">3 Publikasi</span>
+            <span class="font-mono text-[11px] text-slate-700 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded font-semibold">SINTA 2 &amp; SEMNAS</span>
+          </div>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium">Jurnal Sinta 2, Jurnal Nasional &amp; Seminar Nasional</p>
+        </div>
+
+        <!-- Metric 4 -->
+        <div class="clean-card rounded-2xl p-5 border-l-4 border-l-blue-500">
+          <div class="flex items-baseline justify-between">
+            <span class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">70+ SKU &amp; 90+ Mhs</span>
+            <span class="font-mono text-[11px] text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded font-semibold">SUPPLY &amp; EDU</span>
+          </div>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium">Analisis Logistik Pemasok &amp; Asistensi Akademik</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE COMPETENCIES & TECH STACK SECTION -->
+  <section id="competencies" class="py-16 sm:py-24 border-b border-slate-200 bg-transparent reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-blue-700 font-semibold block mb-2">// 01. Kapabilitas &amp; Stack Teknis</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900">Kompetensi Inti &amp; Metodologi</h2>
+        </div>
+        <p class="text-slate-600 text-sm max-w-md">
+          Integrasi pemrograman komputasi, rekayasa dashboard Business Intelligence, pemodelan matematika, dan standar penilaian aset.
+        </p>
+      </div>
+
+      <!-- Interactive Domain Filter Tabs -->
+      <div class="flex flex-wrap gap-2 mb-8">
+        <button onclick="filterSkills('all')" class="skill-tab active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-blue-700 text-white transition-all" data-skill="all">
+          Semua Domain (4)
+        </button>
+        <button onclick="filterSkills('programming')" class="skill-tab px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white text-slate-700 hover:text-blue-700 border border-slate-300 transition-all" data-skill="programming">
+          Programming &amp; Computation
+        </button>
+        <button onclick="filterSkills('bi')" class="skill-tab px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white text-slate-700 hover:text-blue-700 border border-slate-300 transition-all" data-skill="bi">
+          BI &amp; Data Visualization
+        </button>
+        <button onclick="filterSkills('math')" class="skill-tab px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white text-slate-700 hover:text-blue-700 border border-slate-300 transition-all" data-skill="math">
+          Analytical &amp; Valuation Methods
+        </button>
+        <button onclick="filterSkills('soft')" class="skill-tab px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white text-slate-700 hover:text-blue-700 border border-slate-300 transition-all" data-skill="soft">
+          Executive Soft Skills
+        </button>
+      </div>
+
+      <!-- 4 Competency Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Card 1: Programming & Computation -->
+        <div class="clean-card rounded-2xl p-6 skill-card" data-category="programming">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-slate-900">Programming &amp; Computation</h3>
+              <p class="font-mono text-xs text-slate-500">Scientific Computing &amp; Querying</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">SQL</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">MATLAB</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Maxima (Symbolic Math)</span>
+          </div>
+          <p class="mt-4 text-xs text-slate-600 leading-relaxed">
+            Digunakan untuk komputasi metode numerik, solusi analitik persamaan diferensial orde fraksional, ekstraksi database, dan otomasi pengolahan dataset skala besar.
+          </p>
+        </div>
+
+        <!-- Card 2: BI & Data Visualization -->
+        <div class="clean-card rounded-2xl p-6 skill-card" data-category="bi">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-slate-900">BI &amp; Data Visualization</h3>
+              <p class="font-mono text-xs text-slate-500">Reporting Automation &amp; Dashboards</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Power BI</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Google Data Studio</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Microsoft Excel (Pivot Table, Macro)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Google Spreadsheet Automation</span>
+          </div>
+          <p class="mt-4 text-xs text-slate-600 leading-relaxed">
+            Perancangan sistem pemantauan KPI real-time lintas departemen yang memangkas waktu kompilasi laporan hingga 90% dengan visualisasi eksekutif yang intuitif.
+          </p>
+        </div>
+
+        <!-- Card 3: Analytical & Mathematical Methods -->
+        <div class="clean-card rounded-2xl p-6 skill-card" data-category="math">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-slate-900">Analytical &amp; Valuation Methods</h3>
+              <p class="font-mono text-xs text-slate-500">Quantitative &amp; Asset Appraisal Frameworks</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Statistical Modelling</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Stochastic Process</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Analytical Hierarchy Process (AHP)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Graph Modelling</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Market Research</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Machine Learning Basics</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Asset Valuation (Market, Cost, Income)</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Soft Skills -->
+        <div class="clean-card rounded-2xl p-6 skill-card" data-category="soft">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-slate-900">Executive &amp; Collaborative Skills</h3>
+              <p class="font-mono text-xs text-slate-500">Strategic Problem Solving &amp; Stakeholder Alignment</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Analytical Thinking</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Problem Solving (SWOT &amp; 5 Why's)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Data-Driven Decision Making</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800 font-medium">Cross-Team Communication</span>
+          </div>
+          <p class="mt-4 text-xs text-slate-600 leading-relaxed">
+            Berpengalaman menerjemahkan temuan kuantitatif kompleks menjadi rekomendasi strategis bagi manajemen, manajer gudang, perbankan, maupun dosen pembimbing.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSIONAL EXPERIENCE SECTION -->
+  <section id="experience" class="py-16 sm:py-24 border-b border-slate-200 bg-transparent reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-blue-700 font-semibold block mb-2">// 02. Rekam Jejak Profesional</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900">Pengalaman Kerja &amp; Akademik</h2>
+      </div>
+
+      <!-- Vertical Timeline -->
+      <div class="relative border-l-2 border-slate-200 ml-3 sm:ml-6 space-y-10">
+
+        <!-- Role 1: PT Skinberries Group Industri -->
+        <div class="relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-700 ring-4 ring-white"></span>
+          <div class="clean-card rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-bold text-xl text-slate-900">Performance Analytics</h3>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">Saat Ini</span>
+                </div>
+                <p class="text-blue-700 font-semibold text-sm mt-0.5">PT Skinberries Group Industri &bull; Bogor</p>
+              </div>
+              <span class="font-mono text-xs text-slate-700 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 self-start">
+                Mei 2026 - Sekarang
+              </span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mt-4">
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-700 font-bold mt-0.5">▹</span>
+                <span>Menyusun, memantau, dan mengevaluasi <strong class="text-slate-900">Key Performance Indicator (KPI)</strong> secara berkala untuk <strong class="text-slate-900">8 departemen</strong> guna memastikan keselarasan target operasional dan bisnis.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-700 font-bold mt-0.5">▹</span>
+                <span>Mengembangkan dan mengimplementasikan sistem perhitungan serta automasi pelaporan KPI berbasis <strong class="text-slate-900">Google Spreadsheet</strong> yang mempercepat <strong class="text-slate-900">90% proses penyusunan laporan kinerja</strong> lintas departemen.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-700 font-bold mt-0.5">▹</span>
+                <span>Melakukan analisis statistik dan evaluasi akar masalah (<strong class="text-slate-900">SWOT &amp; 5 Why's</strong>) atas ketidaktercapaian target kinerja, serta menyusun pembobotan KPI menggunakan metode <strong class="text-slate-900">Analytical Hierarchy Process (AHP)</strong> sebagai dasar pengambilan keputusan manajemen.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 2: KJPP Pung's Zulkarnain & Rekan -->
+        <div class="relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-700 ring-4 ring-white"></span>
+          <div class="clean-card rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display font-bold text-xl text-slate-900">Asisten Penilai Properti</h3>
+                <p class="text-blue-700 font-semibold text-sm mt-0.5">KJPP Pung's Zulkarnain &amp; Rekan &bull; Kota Palembang</p>
+              </div>
+              <span class="font-mono text-xs text-slate-700 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 self-start">
+                Juli 2024 - Maret 2026
+              </span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mt-4">
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-700 font-bold mt-0.5">▹</span>
+                <span>Mengumpulkan, memverifikasi, dan mengolah data pasar serta data wilayah/area (sertifikat tanah dan rencana tata ruang) untuk mendukung analisis kelayakan dan nilai aset.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-700 font-bold mt-0.5">▹</span>
+                <span>Menganalisis data pasar menggunakan pendekatan <strong class="text-slate-900">perbandingan, biaya, dan pendapatan</strong> untuk menyusun laporan penilaian properti yang akurat dan memberikan rekomendasi nilai kepada klien.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-700 font-bold mt-0.5">▹</span>
+                <span>Memastikan proses penilaian sesuai dengan standar profesi, peraturan, dan menjaga kerahasiaan data klien.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-700 font-bold mt-0.5">▹</span>
+                <span>Berkoordinasi dengan instansi terkait dan memperbarui pengetahuan tentang tren pasar serta regulasi properti.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 3: Institut Teknologi Sumatera - Asisten Praktikum Metode Numerik -->
+        <div class="relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-white"></span>
+          <div class="clean-card rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display font-bold text-xl text-slate-900">Asisten Praktikum Metode Numerik</h3>
+                <p class="text-blue-700 font-semibold text-sm mt-0.5">Institut Teknologi Sumatera &bull; Lampung Selatan</p>
+              </div>
+              <span class="font-mono text-xs text-slate-700 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 self-start">
+                Agustus 2023 - Desember 2023
+              </span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mt-4">
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-700 font-bold mt-0.5">▹</span>
+                <span>Memberikan praktik penggunaan <strong class="text-slate-900">MATLAB</strong> dan implementasi teori metode numerik dalam bentuk pemrograman kepada lebih dari <strong class="text-slate-900">50 mahasiswa</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-700 font-bold mt-0.5">▹</span>
+                <span>Melakukan analisis data nilai akademik lebih dari 50 mahasiswa untuk keperluan penentuan nilai akhir mata kuliah.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-blue-700 font-bold mt-0.5">▹</span>
+                <span>Berkolaborasi dengan <strong class="text-slate-900">3 dosen pengampu</strong> terkait penyusunan nilai dan materi praktikum yang diberikan.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 4: PT. Sumber Alfaria Trijaya, Tbk -->
+        <div class="relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-emerald-600 ring-4 ring-white"></span>
+          <div class="clean-card rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display font-bold text-xl text-slate-900">MSIB Data Analitik Logistik Internship</h3>
+                <p class="text-emerald-700 font-semibold text-sm mt-0.5">PT. Sumber Alfaria Trijaya, Tbk (Alfamart) &bull; Lampung Utara</p>
+              </div>
+              <span class="font-mono text-xs text-slate-700 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 self-start">
+                Februari 2023 - Juni 2023
+              </span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mt-4">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">▹</span>
+                <span>Melakukan analisis data terkait <strong class="text-slate-900">performance supplier</strong> untuk kurang lebih <strong class="text-slate-900">70 item</strong> serta melakukan sampling 3 sampai 5 kontainer item sebelum dikirimkan ke toko.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">▹</span>
+                <span>Berkolaborasi dengan <strong class="text-slate-900">3 warehouse manager</strong> terkait metode perhitungan <em>safety stock</em> yang optimal untuk operasional gudang.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold mt-0.5">▹</span>
+                <span>Melakukan analisis data <strong class="text-slate-900">service level</strong> dan <strong class="text-slate-900">Out of Stock (OOS)</strong> pada lebih dari <strong class="text-slate-900">10 supplier</strong> untuk menjaga ketersediaan stok warehouse.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 5: Institut Teknologi Sumatera - Asisten Perkuliahan -->
+        <div class="relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-white"></span>
+          <div class="clean-card rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display font-bold text-xl text-slate-900">Asisten Perkuliahan (Kalkulus &amp; Teori)</h3>
+                <p class="text-slate-700 font-semibold text-sm mt-0.5">Institut Teknologi Sumatera &bull; Lampung Selatan</p>
+              </div>
+              <span class="font-mono text-xs text-slate-700 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 self-start">
+                Agustus 2021 - Desember 2023
+              </span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600 mt-4">
+              <li class="flex items-start gap-2.5">
+                <span class="text-slate-500 font-bold mt-0.5">▹</span>
+                <span>Memberikan pembahasan penyelesaian permasalahan teori serta detail pengerjaan persoalan <strong class="text-slate-900">kalkulus</strong> kepada lebih dari <strong class="text-slate-900">40 mahasiswa</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-slate-500 font-bold mt-0.5">▹</span>
+                <span>Melakukan analisis data nilai akademik lebih dari 40 mahasiswa selama proses tutorial dan asistensi, serta berdiskusi dengan <strong class="text-slate-900">2 dosen</strong> terkait evaluasi kemajuan akademik.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS & PUBLICATIONS SECTION -->
+  <section id="projects" class="py-16 sm:py-24 border-b border-slate-200 bg-transparent reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-blue-700 font-semibold block mb-2">// 03. Portofolio Terapan &amp; Karya Ilmiah</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900">Proyek &amp; Publikasi Matematika</h2>
+        </div>
+        
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="project-filters">
+          <button onclick="filterProjects('all')" class="proj-filter active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-blue-700 text-white transition-all" data-filter="all">
+            Semua (9)
+          </button>
+          <button onclick="filterProjects('business')" class="proj-filter px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white text-slate-700 hover:text-blue-700 border border-slate-300 transition-all" data-filter="business">
+            Business &amp; Operations (3)
+          </button>
+          <button onclick="filterProjects('math')" class="proj-filter px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white text-slate-700 hover:text-blue-700 border border-slate-300 transition-all" data-filter="math">
+            Applied Math &amp; Publications (4)
+          </button>
+          <button onclick="filterProjects('valuation')" class="proj-filter px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white text-slate-700 hover:text-blue-700 border border-slate-300 transition-all" data-filter="valuation">
+            Property Valuation (2)
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid Container -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & CERTIFICATIONS SECTION -->
+  <section id="education" class="py-16 sm:py-24 border-b border-slate-200 bg-transparent reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-blue-700 font-semibold block mb-2">// 04. Latar Belakang Akademik &amp; Pelatihan</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900">Pendidikan &amp; Sertifikasi</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Education 1: ITERA -->
+        <div class="clean-card rounded-2xl p-6 flex flex-col justify-between border-t-4 border-t-blue-700">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-blue-50 text-blue-700 border border-blue-200 font-semibold">S1 / SARJANA</span>
+              <span class="font-mono text-xs text-slate-500">Agu 2020 - Jan 2024</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">Institut Teknologi Sumatera</h3>
+            <p class="text-sm text-blue-700 font-semibold mt-1">Sarjana Matematika (S.Mat)</p>
+            <p class="text-xs text-slate-500 mt-1">Lampung Selatan</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-xs text-slate-500">Indeks Prestasi Kumulatif</span>
+            <span class="font-mono font-bold text-sm text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">IPK: 3.43 / 4.00</span>
+          </div>
+        </div>
+
+        <!-- Education 2: Digital Skola -->
+        <div class="clean-card rounded-2xl p-6 flex flex-col justify-between border-t-4 border-t-emerald-600">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">BOOTCAMP</span>
+              <span class="font-mono text-xs text-slate-500">Jan 2026 - Mar 2026</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">Digital Skola Learning Bootcamp</h3>
+            <p class="text-sm text-emerald-700 font-semibold mt-1">Business Intelligence</p>
+            <p class="text-xs text-slate-500 mt-1">Palembang</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200">
+            <span class="font-mono text-xs text-slate-700">Data Warehousing, SQL, Power BI &amp; Executive Storytelling</span>
+          </div>
+        </div>
+
+        <!-- Education 3: Indonesian Society of Appraiser -->
+        <div class="clean-card rounded-2xl p-6 flex flex-col justify-between border-t-4 border-t-slate-800">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-300 font-semibold">PROFESI PENILAI</span>
+              <span class="font-mono text-xs text-slate-500">2024</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900">Indonesian Society of Appraiser (MAPPI)</h3>
+            <p class="text-sm text-slate-800 font-semibold mt-1">Pendidikan Dasar Penilaian I (PDP I)</p>
+            <p class="text-xs text-slate-500 mt-1">Palembang</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200">
+            <span class="font-mono text-xs text-slate-700">Standar Penilaian Indonesia (SPI) &amp; Valuasi Properti</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & DIRECT ACTION FOOTER -->
+  <footer id="contact" class="py-16 sm:py-24 bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="clean-card rounded-3xl p-8 sm:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-blue-700 font-semibold block">// 05. Kolaborasi &amp; Diskusi</span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-slate-900">Siap Mendorong Keputusan Strategis Berbasis Data</h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Terbuka untuk diskusi seputar <strong class="text-slate-900">Performance Analytics, Business Intelligence, Pemodelan Matematika/Optimasi</strong>, maupun <strong class="text-slate-900">Analisis Penilaian Aset</strong>. Klik kartu kontak di samping untuk menyalin email atau langsung terhubung melalui WhatsApp, LinkedIn, dan GitHub.
+            </p>
+            <div class="pt-2 flex items-center gap-2 text-xs font-mono text-slate-500">
+              <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              <span>Domisili: Kab. Bogor, Jawa Barat, Indonesia</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Email Action Card -->
+            <button onclick="copyText('nugrahacatur01@gmail.com', 'Email')" class="text-left p-5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-700 transition-all group cursor-pointer">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 border border-blue-100 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                </div>
+                <span class="font-mono text-[10px] text-blue-700 font-semibold opacity-75 group-hover:opacity-100">SALIN EMAIL</span>
+              </div>
+              <p class="text-xs text-slate-500">Email Resmi</p>
+              <p class="font-mono text-xs sm:text-sm text-slate-900 font-semibold truncate mt-0.5">nugrahacatur01@gmail.com</p>
+            </button>
+
+            <!-- WhatsApp Link Card -->
+            <a href="https://wa.me/6285767013926?text=Halo%20Nugraha%2C%20saya%20tertarik%20untuk%20berdiskusi%20lebih%20lanjut." target="_blank" rel="noopener noreferrer" class="text-left p-5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-emerald-600 transition-all group block">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                </div>
+                <span class="font-mono text-[10px] text-emerald-700 font-semibold">CHAT WA ↗</span>
+              </div>
+              <p class="text-xs text-slate-500">WhatsApp Langsung</p>
+              <p class="font-mono text-xs sm:text-sm text-slate-900 font-semibold mt-0.5">Hubungi via WhatsApp</p>
+            </a>
+
+            <!-- LinkedIn Link Card -->
+            <a href="https://www.linkedin.com/in/nugrahacatur" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-700 transition-all group block">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 border border-blue-100 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </div>
+                <span class="font-mono text-[10px] text-blue-700 font-semibold">BUKA PROFIL ↗</span>
+              </div>
+              <p class="text-xs text-slate-500">Jaringan Profesional</p>
+              <p class="font-mono text-xs sm:text-sm text-slate-900 font-semibold mt-0.5">linkedin.com/in/nugrahacatur</p>
+            </a>
+
+            <!-- GitHub Link Card -->
+            <a href="https://github.com/Nugrahacatur01" target="_blank" rel="noopener noreferrer" class="p-5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-900 transition-all group block">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-900 border border-slate-200 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+                </div>
+                <span class="font-mono text-[10px] text-slate-900 font-semibold">LIHAT REPO ↗</span>
+              </div>
+              <p class="text-xs text-slate-500">Repositori Kode &amp; Model</p>
+              <p class="font-mono text-xs sm:text-sm text-slate-900 font-semibold mt-0.5">github.com/Nugrahacatur01</p>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+        <p>&copy; 2026 Nugraha Catur Septian Patra. All rights reserved.</p>
+        <p>Applied Mathematics &bull; Performance Analytics &bull; Business Intelligence</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL (LIGHT / WHITE MINIMALIST) -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+    <div class="bg-white max-w-2xl w-full rounded-2xl p-6 sm:p-8 border border-slate-200 relative shadow-xl transform transition-all">
+      <button onclick="closeProjectModal()" aria-label="Tutup Modal" class="absolute top-5 right-5 p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <div id="modal-badge" class="inline-block font-mono text-xs px-3 py-1 rounded-full mb-3"></div>
+      <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 pr-8 leading-snug"></h3>
+      <p id="modal-venue" class="font-mono text-xs text-blue-700 font-semibold mt-1.5"></p>
+
+      <div class="mt-5 pt-5 border-t border-slate-200 space-y-4">
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-1.5">Deskripsi &amp; Metodologi</h4>
+          <p id="modal-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-1.5">Dampak / Output Utama</h4>
+          <p id="modal-impact" class="text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-2">Tools &amp; Pendekatan</h4>
+          <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs transition-colors">
+          Tutup Detail
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // ==========================================
+    // 1. DATA PROYEK & PUBLIKASI (9 ITEM DARI CV)
+    // ==========================================
+    const projectsData = [
+      {
+        id: 1,
+        category: 'business',
+        categoryLabel: 'Business & Operations',
+        badgeClass: 'bg-blue-50 text-blue-700 border border-blue-200 font-semibold',
+        title: 'Pemodelan Graf dan Simulasi Interaksi Antar Departemen',
+        venue: 'Manufaktur Kosmetik • Operational Workflow Optimization',
+        shortDesc: 'Mendevelop swimlane workflow manufaktur kosmetik dan melakukan pemodelan graf untuk mendapatkan pola interaksi komunikasi antar departemen.',
+        fullDesc: 'Memetakan alur kerja lintas fungsi melalui diagram swimlane pada industri manufaktur kosmetik, kemudian mentransformasikannya menjadi model graf berarah untuk menganalisis sentralitas, hambatan koordinasi (bottleneck), dan efektivitas jalur komunikasi antar departemen.',
+        impact: 'Memberikan visualisasi terstruktur mengenai titik simpul komunikasi kritis guna mempercepat koordinasi operasional antar departemen.',
+        tags: ['Graph Modelling', 'Swimlane Workflow', 'Process Simulation', 'Operations Analytics']
+      },
+      {
+        id: 2,
+        category: 'business',
+        categoryLabel: 'Business & Operations',
+        badgeClass: 'bg-blue-50 text-blue-700 border border-blue-200 font-semibold',
+        title: 'Analisis Perhitungan Harga Pokok Penjualan (HPP) Metode Full in Cost',
+        venue: 'Cost Accounting & Financial Modeling',
+        shortDesc: 'Menganalisis data produksi, harga material, biaya produksi dan data penjualan untuk menentukan harga pokok penjualan yang menjadi acuan perusahaan.',
+        fullDesc: 'Melakukan kompilasi dan rekonsiliasi menyeluruh terhadap komponen biaya bahan baku, tenaga kerja langsung, overhead pabrik, serta volume produksi menggunakan metode Full Costing untuk merumuskan struktur HPP yang presisi.',
+        impact: 'Menghasilkan standar acuan Harga Pokok Penjualan (HPP) yang akurat bagi manajemen dalam menetapkan margin dan strategi harga jual.',
+        tags: ['Full in Cost', 'Cost Analysis', 'Production Data', 'Excel Modeling']
+      },
+      {
+        id: 3,
+        category: 'business',
+        categoryLabel: 'Business & Operations',
+        badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold',
+        title: 'Optimasi Service Level & Out of Stock (Safety Stock Warehouse)',
+        venue: 'PT. Sumber Alfaria Trijaya, Tbk • Supply Chain Analytics',
+        shortDesc: 'Membahas penggunaan metode statistika dalam penentuan safety stock warehouse berkolaborasi dengan manager warehouse dan head manager performance logistic.',
+        fullDesc: 'Menganalisis variabilitas permintaan dan lead time pengiriman pemasok menggunakan distribusi statistika untuk merumuskan formula safety stock yang tepat sasaran bagi warehouse ritel.',
+        impact: 'Menjaga keseimbangan tingkat ketersediaan barang (Service Level) sekaligus menekan risiko kekosongan stok (Out of Stock) bersama pimpinan logistik.',
+        tags: ['Statistical Modelling', 'Safety Stock', 'Service Level', 'Supply Chain']
+      },
+      {
+        id: 4,
+        category: 'math',
+        categoryLabel: 'Jurnal Sinta 2',
+        badgeClass: 'bg-slate-100 text-slate-800 border border-slate-300 font-semibold',
+        title: 'Metode Telescoping Decomposition Method Pada Persamaan Logistik Windarto-Eridani-Purwati Orde Fraksional',
+        venue: 'Publikasi Jurnal Sinta 2 • Jurnal Matematika Universitas Andalas',
+        shortDesc: 'Rekomendasi metode penentuan waktu panen optimal pada pertumbuhan berat ternak dengan data dan model logistik WEP fraksional menggunakan Python dan Maxima.',
+        fullDesc: 'Berawal dari penelitian tugas akhir yang mengaplikasikan Telescoping Decomposition Method (TDM) untuk menyelesaikan persamaan diferensial logistik Windarto-Eridani-Purwati (WEP) dalam orde fraksional guna memodelkan kurva pertumbuhan berat ternak secara lebih fleksibel.',
+        impact: 'Berhasil dipublikasikan pada Jurnal Terakreditasi Sinta 2 (Jurnal Matematika Universitas Andalas) dan memberikan rekomendasi penentuan waktu panen optimal.',
+        tags: ['Python', 'Maxima', 'Fractional Calculus', 'WEP Logistic Model', 'Jurnal Sinta 2']
+      },
+      {
+        id: 5,
+        category: 'math',
+        categoryLabel: 'Jurnal Nasional',
+        badgeClass: 'bg-slate-100 text-slate-800 border border-slate-300 font-semibold',
+        title: 'Method of Multiple Scales on Duffing Oscillator Equation and The Existence of Its Limit Cycle',
+        venue: 'Publikasi Jurnal Matematika • Universitas Syiah Kuala',
+        shortDesc: 'Membahas perilaku dan teori persamaan Duffing yang secara luas digunakan dalam bidang teknik khususnya pemrosesan sinyal.',
+        fullDesc: 'Mengkaji solusi aproksimasi analitik sistem osilator non-linier Duffing menggunakan Method of Multiple Scales serta membuktikan eksistensi dan stabilitas Limit Cycle pada dinamika sistem.',
+        impact: 'Dipublikasikan dalam Jurnal Matematika Universitas Syiah Kuala sebagai kontribusi teoretis pada analisis sistem dinamik dan pemrosesan sinyal.',
+        tags: ['Perturbation Theory', 'Dynamical Systems', 'Signal Processing', 'Differential Equations']
+      },
+      {
+        id: 6,
+        category: 'math',
+        categoryLabel: 'Seminar Nasional',
+        badgeClass: 'bg-slate-100 text-slate-800 border border-slate-300 font-semibold',
+        title: 'Study WEP Logistic Model In Fractional Order',
+        venue: 'The 3rd National Conference of Mathematics and Its Application • Univ. Lambung Mangkurat',
+        shortDesc: 'Pemodelan matematika untuk memprediksi berat unggas guna menentukan waktu panen dengan tingkat fleksibilitas model yang tinggi.',
+        fullDesc: 'Membandingkan akurasi model logistik orde klasik dengan orde fraksional dalam merepresentasikan data empiris pertumbuhan bobot unggas untuk optimasi siklus budidaya.',
+        impact: 'Dipaparkan secara resmi dalam forum ilmiah nasional di Universitas Lambung Mangkurat dengan hasil akurasi prediksi pertumbuhan yang tinggi.',
+        tags: ['Mathematical Modelling', 'Fractional Order', 'Predictive Analytics', 'Semnas']
+      },
+      {
+        id: 7,
+        category: 'math',
+        categoryLabel: 'Monograf / Repositori',
+        badgeClass: 'bg-slate-100 text-slate-800 border border-slate-300 font-semibold',
+        title: 'Integrasi Metode Analitik dalam Pemodelan Matematika dan Statistika',
+        venue: 'Publikasi Perpustakaan Institut Teknologi Sumatera (ITERA)',
+        shortDesc: 'Membahas penerapan metode matematika analitik dan statistika dalam menyelesaikan berbagai permasalahan nyata.',
+        fullDesc: 'Karya ilmiah terstruktur yang menjembatani formulasi analitik deterministik dan pendekatan statistika empiris dalam pemecahan masalah terapan lintas disiplin.',
+        impact: 'Terdokumentasi dan dipublikasikan secara resmi di Perpustakaan Institut Teknologi Sumatera sebagai referensi akademik.',
+        tags: ['Analytical Methods', 'Applied Statistics', 'Mathematical Modeling']
+      },
+      {
+        id: 8,
+        category: 'valuation',
+        categoryLabel: 'Property Valuation',
+        badgeClass: 'bg-blue-50 text-blue-700 border border-blue-200 font-semibold',
+        title: 'Penilaian Tanah & Bangunan Untuk Keperluan Penjaminan Utang',
+        venue: 'KJPP Pung\'s Zulkarnain & Rekan • Perbankan & Agunan Kredit',
+        shortDesc: 'Melakukan investigasi objek penilaian, pengumpulan data pasar, dan analisis nilai yang kredibel untuk digunakan oleh berbagai pihak perbankan.',
+        fullDesc: 'Melaksanakan inspeksi lapangan, verifikasi legalitas sertifikat dan tata ruang, serta analisis komparatif pasar dan biaya pengganti untuk menghasilkan opini Nilai Pasar sebagai agunan kredit perbankan.',
+        impact: 'Laporan penilaian yang kredibel dan sesuai Standar Penilaian Indonesia (SPI) telah digunakan oleh berbagai institusi perbankan.',
+        tags: ['Market Approach', 'Cost Approach', 'Banking Collateral', 'SPI Compliance']
+      },
+      {
+        id: 9,
+        category: 'valuation',
+        categoryLabel: 'Property Valuation',
+        badgeClass: 'bg-blue-50 text-blue-700 border border-blue-200 font-semibold',
+        title: 'Penilaian Tanah & Bangunan Untuk Keperluan Lelang',
+        venue: 'KJPP Pung\'s Zulkarnain & Rekan • Perbankan & Eksekusi Aset',
+        shortDesc: 'Investigasi objek penilaian dan analisis data pasar/likuidasi untuk menentukan nilai aset yang kredibel bagi keperluan lelang perbankan.',
+        fullDesc: 'Menganalisis kondisi fisik aset, faktor likuiditas pasar, dan keterbatasan waktu penjualan guna merumuskan Nilai Pasar dan indikasi Nilai Likuidasi yang objektif.',
+        impact: 'Mendukung perbankan dalam penetapan nilai limit lelang yang wajar, akuntabel, dan dapat dipertanggungjawabkan secara profesional.',
+        tags: ['Liquidation Value', 'Asset Investigation', 'Property Appraisal', 'Banking']
+      }
+    ];
+
+    // ==========================================
+    // 2. RENDER KARTU PROYEK & FILTERING
+    // ==========================================
+    const projectsGrid = document.getElementById('projects-grid');
+
+    function renderProjects(filter = 'all') {
+      projectsGrid.innerHTML = '';
+      const filtered = filter === 'all' 
+        ? projectsData 
+        : projectsData.filter(p => p.category === filter);
+
+      filtered.forEach(project => {
+        const card = document.createElement('div');
+        card.className = 'clean-card rounded-2xl p-6 flex flex-col justify-between cursor-pointer group';
+        card.onclick = () => openProjectModal(project.id);
+
+        const tagsHtml = project.tags.slice(0, 3).map(tag => 
+          `<span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 border border-slate-200">${tag}</span>`
+        ).join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full ${project.badgeClass}">
+                ${project.categoryLabel}
+              </span>
+              <span class="font-mono text-xs text-slate-400 group-hover:text-blue-700 font-medium transition-colors">Detail ↗</span>
+            </div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
+              ${project.title}
+            </h3>
+            <p class="font-mono text-[11px] text-slate-500 mt-1.5">${project.venue}</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed line-clamp-3">
+              ${project.shortDesc}
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-1.5">
+            ${tagsHtml}
+          </div>
+        `;
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    function filterProjects(category) {
+      document.querySelectorAll('.proj-filter').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'proj-filter active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-blue-700 text-white transition-all';
+        } else {
+          btn.className = 'proj-filter px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white text-slate-700 hover:text-blue-700 border border-slate-300 transition-all';
+        }
+      });
+      renderProjects(category);
+    }
+
+    // ==========================================
+    // 3. MODAL DETAIL PROYEK
+    // ==========================================
+    function openProjectModal(id) {
+      const project = projectsData.find(p => p.id === id);
+      if (!project) return;
+
+      const modal = document.getElementById('project-modal');
+      const badge = document.getElementById('modal-badge');
+      badge.className = `inline-block font-mono text-xs px-3 py-1 rounded-full mb-3 ${project.badgeClass}`;
+      badge.textContent = project.categoryLabel;
+
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-venue').textContent = project.venue;
+      document.getElementById('modal-desc').textContent = project.fullDesc;
+      document.getElementById('modal-impact').textContent = project.impact;
+
+      const tagsContainer = document.getElementById('modal-tags');
+      tagsContainer.innerHTML = project.tags.map(t => 
+        `<span class="font-mono text-xs px-3 py-1 rounded-lg bg-slate-50 text-slate-800 border border-slate-200 font-medium">${t}</span>`
+      ).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Tutup modal jika klik di luar kartu
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+
+    // Tutup modal dengan tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // ==========================================
+    // 4. FILTER KOMPETENSI & MOBILE MENU
+    // ==========================================
+    function filterSkills(category) {
+      document.querySelectorAll('.skill-tab').forEach(tab => {
+        if (tab.dataset.skill === category) {
+          tab.className = 'skill-tab active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-blue-700 text-white transition-all';
+        } else {
+          tab.className = 'skill-tab px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white text-slate-700 hover:text-blue-700 border border-slate-300 transition-all';
+        }
+      });
+
+      document.querySelectorAll('.skill-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ==========================================
+    // 5. FUNGSI SALIN KONTAK (EXEC_COMMAND + TOAST)
+    // ==========================================
+    function copyText(text, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} berhasil disalin: ${text}`);
+      } catch (err) {
+        showToast(`Salin manual: ${text}`);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white border border-slate-300 text-xs font-mono text-slate-900 shadow-lg transition-all duration-300';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // ==========================================
+    // 6. SCROLL REVEAL & ANIMASI COUNTER KPI
+    // ==========================================
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    function animateCounters() {
+      document.querySelectorAll('.counter').forEach(counter => {
+        const target = parseInt(counter.dataset.target, 10);
+        const suffix = counter.dataset.suffix || '';
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 35));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            counter.textContent = target + suffix;
+            clearInterval(timer);
+          } else {
+            counter.textContent = current + suffix;
+          }
+        }, 28);
+      });
+    }
+
+    // Jalankan inisialisasi saat halaman dimuat
+    window.addEventListener('load', () => {
+      renderProjects('all');
+      animateCounters();
+    });
+  </script>
+</body>
+</html>
